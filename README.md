@@ -1,29 +1,61 @@
-# 📝 ToDo List - Full Stack Project (Toda-list)
+# Lista de tarefas full stack
 
-Este projeto é uma aplicação de gerenciamento de tarefas completa, desenvolvida para demonstrar competências em desenvolvimento Full Stack, integração de banco de dados relacional e conteinerização. A aplicação permite o controle total de atividades (CRUD) com persistência de dados.
+Aplicação simples de tarefas, feita para exercitar a stack inteira sem
+enfeite: API em Node.js, front em React, PostgreSQL e Docker.
 
-## Tecnologias Utilizadas
+Cada tarefa tem título, descrição, prioridade, prazo e estado de
+concluída. Dá para criar, listar, concluir, editar e remover. É isso,
+sem prometer arquitetura escalável para uma lista de tarefas.
 
-- **Front-end:** React.js com TypeScript e Tailwind CSS.
-- **Back-end:** Node.js com Express e TypeScript.
-- **Banco de Dados:** PostgreSQL para persistência de dados.
-- **Infraestrutura:** Docker e Docker Compose para orquestração de containers.
+## Como rodar
 
-## Funcionalidades Técnicas
+Com Docker, sobe tudo de uma vez, banco, API e front:
 
-- **CRUD Completo:** Criação, leitura, atualização e exclusão de tarefas.
-- **Persistência:** Dados armazenados de forma estruturada em PostgreSQL.
-- **Tipagem Estática:** Uso rigoroso de TypeScript em todo o fluxo (Front e Back) para maior segurança do código.
-- **Containerização:** Ambiente isolado e reprodutível via Docker.
+```bash
+docker compose up --build
+```
 
-## Como rodar o projeto
+Front em http://localhost:8080, API em http://localhost:3000/tarefas.
 
-Este projeto utiliza **Docker Compose** para facilitar a configuração de todo o ecossistema (App + Banco).
+Sem Docker, a API roda sozinha e guarda as tarefas em memória:
 
-### Pré-requisitos
-- Docker e Docker Compose instalados.
+```bash
+cd api
+npm start
+```
 
-### Passo a passo
-1. Clone o repositório:
-   ```bash
-   git clone [https://github.com/MarioToda/ToDo_List-FullStack_Project.git](https://github.com/MarioToda/ToDo_List-FullStack_Project.git)
+Para usar PostgreSQL fora do compose, defina `DATABASE_URL` e instale
+as dependências com `npm install` dentro de `api/`. A tabela é criada
+na primeira subida, e o `db/init.sql` deixa o mesmo esquema registrado.
+
+O front é React em `web/src/App.jsx`, servido direto pelo nginx no
+compose. Sem build: React e Babel vêm de CDN, o que mantém o projeto
+pequeno e fácil de ler. Para produção de verdade, o passo seria um
+build com Vite, e eu sei disso.
+
+## API
+
+- `GET /tarefas`: lista as tarefas.
+- `POST /tarefas`: cria, com `titulo` obrigatório, `descricao`,
+  `prioridade` (baixa, normal ou alta) e `prazo` em AAAA-MM-DD.
+- `PUT /tarefas/:id`: atualiza campos, incluindo `concluida`.
+- `DELETE /tarefas/:id`: remove.
+
+Validação devolve 422 com a lista de erros. Tarefa inexistente, 404.
+
+## Testes
+
+```bash
+cd api
+npm test
+```
+
+Os testes sobem a API de verdade numa porta livre, com armazenamento
+em memória, e cobrem o CRUD completo, a validação e os 404.
+
+## Limites honestos
+
+Sem autenticação, sem usuário, sem paginação. Senha do banco no compose
+é de desenvolvimento local, não de produção. O projeto cumpre o que a
+descrição promete, Node, React, PostgreSQL e Docker funcionando
+juntos, e para por aí de propósito.

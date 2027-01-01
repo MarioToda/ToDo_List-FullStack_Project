@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS tarefas (
+  id SERIAL PRIMARY KEY,
+  titulo TEXT NOT NULL,
+  descricao TEXT NOT NULL DEFAULT '',
+  prioridade TEXT NOT NULL DEFAULT 'normal',
+  prazo DATE,
+  concluida BOOLEAN NOT NULL DEFAULT FALSE,
+  criada_em TIMESTAMPTZ NOT NULL DEFAULT now()
+);
